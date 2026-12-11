@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fazlulloh Halilov — Building Digital Experiences</title>
+  <meta name="description" content="Portfolio of Fazlulloh Halilov — 15-year-old Web & Frontend Developer building modern websites and futuristic digital experiences since 2021." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Subtle Grid & Ambient Background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--blue" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--purple" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--cyan" aria-hidden="true"></div>
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#hero" class="brand" aria-label="Fazlulloh Halilov Home">
+        <span class="brand__mark">FH</span>
+        <span class="brand__name">Fazlulloh<span class="brand__dot">.</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#journey" class="nav-link">Journey</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <a href="#contact" class="btn btn--sm btn--glow">
+          <span>Let's Talk</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <a href="#about" class="mobile-link">About</a>
+      <a href="#skills" class="mobile-link">Skills</a>
+      <a href="#projects" class="mobile-link">Projects</a>
+      <a href="#journey" class="mobile-link">Journey</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="status-pill reveal">
+            <span class="status-pill__dot"></span>
+            <span>Available for new projects</span>
+          </div>
+
+          <div class="typing-row reveal">
+            <span class="typing-row__prefix font-mono">&gt;_</span>
+            <span class="typing-text" id="typing-text">Frontend Developer</span>
+            <span class="typing-cursor" aria-hidden="true"></span>
+          </div>
+
+          <h1 class="hero__title reveal">
+            Building <span class="gradient-text">Digital Experiences.</span>
+          </h1>
+
+          <p class="hero__subtitle reveal">
+            I'm <strong>Fazlulloh Halilov</strong> — 15-year-old developer creating modern websites and exploring the future of technology.
+          </p>
+
+          <div class="hero__cta reveal">
+            <a href="#projects" class="btn btn--primary">
+              <span>Explore My Work</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#contact" class="btn btn--glass">
+              <span>Contact Me</span>
+            </a>
+          </div>
+
+          <!-- Hero Quick Info Panel -->
+          <div class="info-panel glass-card reveal" aria-label="Developer Quick Facts">
+            <div class="info-panel__item">
+              <span class="info-panel__label">Age</span>
+              <span class="info-panel__value">15</span>
+            </div>
+            <div class="info-panel__divider" aria-hidden="true"></div>
+            <div class="info-panel__item">
+              <span class="info-panel__label">Started IT</span>
+              <span class="info-panel__value">2021</span>
+            </div>
+            <div class="info-panel__divider" aria-hidden="true"></div>
+            <div class="info-panel__item">
+              <span class="info-panel__label">Projects</span>
+              <span class="info-panel__value gradient-text--cyan">8+</span>
+            </div>
+            <div class="info-panel__divider" aria-hidden="true"></div>
+            <div class="info-panel__item">
+              <span class="info-panel__label">Focus</span>
+              <span class="info-panel__value">Web Development</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Interactive Digital Sphere -->
+        <div class="hero__visual reveal">
+          <div class="sphere-stage" id="sphere-stage">
+            <div class="sphere-halo" aria-hidden="true"></div>
+            <canvas id="sphere-canvas" aria-label="Interactive 3D Digital Sphere"></canvas>
+            <div class="sphere-hud sphere-hud--top font-mono">
+              <span class="hud-dot"></span> CORE_ACTIVE // 60FPS
+            </div>
+            <div class="sphere-hud sphere-hud--bottom font-mono">
+              Drag or hover to interact
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+        <span class="scroll-indicator__line"></span>
+      </a>
+    </section>
+
+    <!-- About Me Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow font-mono">01 // ABOUT ME</span>
+          <h2 class="section-title">Crafted with curiosity since <span class="gradient-text">2021.</span></h2>
+        </div>
+
+        <div class="about-grid">
+          <article class="glass-card spotlight-card about-card about-card--main reveal">
+            <div class="card-badge font-mono">INTRODUCTION</div>
+            <p class="about-lead">
+              "Hi, I'm Fazlulloh Halilov. I'm a young developer passionate about technology, creativity and web development. I've been exploring the world of IT since 2021, building modern websites and turning creative ideas into digital experiences."
+            </p>
+            <p class="about-body">
+              Starting my IT journey in 2021 gave me years of hands-on curiosity before even turning 15. Today, I combine clean frontend engineering with futuristic interface design — focusing on smooth micro-interactions, responsive layouts, and high-craft web applications that feel effortless to use.
+            </p>
+            <div class="about-tags">
+              <span class="tag">Clean Architecture</span>
+              <span class="tag">Pixel-Level UI</span>
+              <span class="tag">Interactive Motion</span>
+              <span class="tag">Fast Performance</span>
+            </div>
+          </article>
+
+          <div class="about-stats">
+            <article class="glass-card spotlight-card stat-card reveal">
+              <span class="stat-card__number gradient-text">5+</span>
+              <span class="stat-card__title">Years Exploring IT</span>
+              <p class="stat-card__desc">Continuous learning, experimenting, and building on the web since 2021.</p>
+            </article>
+
+            <article class="glass-card spotlight-card stat-card reveal">
+              <span class="stat-card__number gradient-text--cyan">8+</span>
+              <span class="stat-card__title">Shipped Projects</span>
+              <p class="stat-card__desc">From sleek landing pages and interactive UI systems to full web apps.</p>
+            </article>
+
+            <article class="glass-card spotlight-card stat-card stat-card--wide reveal">
+              <div class="stat-card__row">
+                <div>
+                  <span class="stat-card__title">Current Mission</span>
+                  <p class="stat-card__desc">Pushing frontend craftsmanship forward and growing into a full-stack Software Engineer.</p>
+                </div>
+                <span class="mission-badge font-mono">LVL 15</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Tech Stack Section -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow font-mono">02 // TECH STACK</span>
+          <h2 class="section-title">Tools &amp; technologies I <span class="gradient-text">build with.</span></h2>
+          <p class="section-subtitle">A modern frontend-focused toolkit designed for speed, precision, and memorable user experiences.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="glass-card spotlight-card skill-card reveal">
+            <div class="skill-card__icon skill-card__icon--blue">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3 class="skill-card__title">Frontend Core</h3>
+            <p class="skill-card__desc">Semantic markup, modern CSS architecture, and clean interactive JavaScript.</p>
+            <div class="skill-pills">
+              <span class="skill-pill">HTML5</span>
+              <span class="skill-pill">CSS3 / SCSS</span>
+              <span class="skill-pill">JavaScript (ES6+)</span>
+              <span class="skill-pill">TypeScript</span>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight-card skill-card reveal">
+            <div class="skill-card__icon skill-card__icon--purple">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <h3 class="skill-card__title">Frameworks &amp; UI</h3>
+            <p class="skill-card__desc">Component-driven interfaces with fluid animations and responsive precision.</p>
+            <div class="skill-pills">
+              <span class="skill-pill">React</span>
+              <span class="skill-pill">Next.js</span>
+              <span class="skill-pill">Tailwind CSS</span>
+              <span class="skill-pill">Framer Motion</span>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight-card skill-card reveal">
+            <div class="skill-card__icon skill-card__icon--cyan">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            </div>
+            <h3 class="skill-card__title">Creative &amp; 3D Web</h3>
+            <p class="skill-card__desc">Interactive canvas visuals, glassmorphism systems, and futuristic UI/UX craft.</p>
+            <div class="skill-pills">
+              <span class="skill-pill">HTML5 Canvas</span>
+              <span class="skill-pill">Three.js Basics</span>
+              <span class="skill-pill">Figma</span>
+              <span class="skill-pill">UI/UX Design</span>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight-card skill-card reveal">
+            <div class="skill-card__icon skill-card__icon--emerald">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3 class="skill-card__title">Workflow &amp; Tooling</h3>
+            <p class="skill-card__desc">Modern developer tooling for version control, fast builds, and deployment.</p>
+            <div class="skill-pills">
+              <span class="skill-pill">Git &amp; GitHub</span>
+              <span class="skill-pill">Vite</span>
+              <span class="skill-pill">REST APIs</span>
+              <span class="skill-pill">Vercel</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="section-eyebrow font-mono">03 // SELECTED WORK</span>
+            <h2 class="section-title">Featured <span class="gradient-text">Projects.</span></h2>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Filter projects">
+            <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All (8)</button>
+            <button class="filter-tab" data-filter="ecommerce" role="tab" aria-selected="false">E-Commerce</button>
+            <button class="filter-tab" data-filter="web" role="tab" aria-selected="false">Web Platforms</button>
+            <button class="filter-tab" data-filter="creative" role="tab" aria-selected="false">Showcases</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <!-- 1. SCENTORIA -->
+          <article class="glass-card spotlight-card project-card reveal" data-category="ecommerce">
+            <div class="project-card__preview project-preview--nebula">
+              <div class="preview-orb"></div>
+              <span class="project-domain font-mono">idkhj.netlify.app</span>
+              <span class="project-year font-mono">LIVE</span>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-category font-mono">E-COMMERCE // FRAGRANCE</span>
+                <span class="project-status">Featured</span>
+              </div>
+              <h3 class="project-card__title">SCENTORIA</h3>
+              <p class="project-card__desc">Luxury perfume &amp; fragrance brand storefront ("Your scent. Your story.") with editorial typography, product storytelling, and responsive layout.</p>
+              <div class="project-tags">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+              </div>
+              <div class="project-card__actions">
+                <a href="https://idkhj.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-live">
+                  <span>Live Demo</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <button class="btn-link project-detail-btn" data-project="scentoria">
+                  <span>Details</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Uzum Market -->
+          <article class="glass-card spotlight-card project-card reveal" data-category="ecommerce">
+            <div class="project-card__preview project-preview--uzum">
+              <div class="preview-cards-stack">
+                <div></div><div></div>
+              </div>
+              <span class="project-domain font-mono">uzummarket01.netlify.app</span>
+              <span class="project-year font-mono">LIVE</span>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-category font-mono">E-COMMERCE // MARKETPLACE</span>
+                <span class="project-status">Featured</span>
+              </div>
+              <h3 class="project-card__title">Uzum Market</h3>
+              <p class="project-card__desc">Full-featured online marketplace interface with product catalog, promotional banners, electronics &amp; gadget deals, and responsive grid cards.</p>
+              <div class="project-tags">
+                <span>HTML5</span>
+                <span>CSS Grid</span>
+                <span>JavaScript</span>
+              </div>
+              <div class="project-card__actions">
+                <a href="https://uzummarket01.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-live">
+                  <span>Live Demo</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <button class="btn-link project-detail-btn" data-project="uzum">
+                  <span>Details</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. MedNova Pharmacy -->
+          <article class="glass-card spotlight-card project-card reveal" data-category="web">
+            <div class="project-card__preview project-preview--pulse">
+              <div class="preview-bars">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <span class="project-domain font-mono">aptekart.netlify.app</span>
+              <span class="project-year font-mono">LIVE</span>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-category font-mono">WEB PLATFORM // HEALTHCARE</span>
+              </div>
+              <h3 class="project-card__title">MedNova Pharmacy</h3>
+              <p class="project-card__desc">Modern pharmacy network web platform in Tashkent designed with clean medical aesthetics, service sections, and intuitive navigation.</p>
+              <div class="project-tags">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>Responsive UI</span>
+              </div>
+              <div class="project-card__actions">
+                <a href="https://aptekart.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-live">
+                  <span>Live Demo</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <button class="btn-link project-detail-btn" data-project="pharmacy">
+                  <span>Details</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. MedNova International Medical Center -->
+          <article class="glass-card spotlight-card project-card reveal" data-category="web">
+            <div class="project-card__preview project-preview--aether">
+              <div class="preview-ring"></div>
+              <div class="preview-ring preview-ring--inner"></div>
+              <span class="project-domain font-mono">qwertzxcvb.netlify.app</span>
+              <span class="project-year font-mono">LIVE</span>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-category font-mono">WEB PLATFORM // CLINIC</span>
+              </div>
+              <h3 class="project-card__title">MedNova Medical Center</h3>
+              <p class="project-card__desc">Multi-specialty international medical clinic website featuring specialist departments, patient care highlights, and appointment-ready layout.</p>
+              <div class="project-tags">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+              </div>
+              <div class="project-card__actions">
+                <a href="https://qwertzxcvb.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-live">
+                  <span>Live Demo</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <button class="btn-link project-detail-btn" data-project="clinic">
+                  <span>Details</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Jingalak IT School -->
+          <article class="glass-card spotlight-card project-card reveal" data-category="web">
+            <div class="project-card__preview project-preview--novatask">
+              <div class="preview-code-badge font-mono">&lt;IT /&gt;</div>
+              <span class="project-domain font-mono">andijanit.netlify.app</span>
+              <span class="project-year font-mono">LIVE</span>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-category font-mono">WEB PLATFORM // EDUCATION</span>
+              </div>
+              <h3 class="project-card__title">Jingalak IT School</h3>
+              <p class="project-card__desc">IT academy &amp; admissions landing page built for students in Andijan ("Learn the profession of the future today") with course overview and registration UI.</p>
+              <div class="project-tags">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+              </div>
+              <div class="project-card__actions">
+                <a href="https://andijanit.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-live">
+                  <span>Live Demo</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <button class="btn-link project-detail-btn" data-project="jingalak">
+                  <span>Details</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. MacBook Air Showcase -->
+          <article class="glass-card spotlight-card project-card reveal" data-category="creative">
+            <div class="project-card__preview project-preview--apple">
+              <div class="preview-device">
+                <div class="preview-device__screen"></div>
+                <div class="preview-device__base"></div>
+              </div>
+              <span class="project-domain font-mono">aphkgf.netlify.app</span>
+              <span class="project-year font-mono">LIVE</span>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-category font-mono">SHOWCASE // PRODUCT UI</span>
+              </div>
+              <h3 class="project-card__title">MacBook Air Showcase</h3>
+              <p class="project-card__desc">Sleek Apple-inspired product landing page dedicated to MacBook Air, featuring crisp hardware presentation, minimal layout, and smooth visual hierarchy.</p>
+              <div class="project-tags">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>Product UI</span>
+              </div>
+              <div class="project-card__actions">
+                <a href="https://aphkgf.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-live">
+                  <span>Live Demo</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <button class="btn-link project-detail-btn" data-project="macbook">
+                  <span>Details</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. BMW Showcase -->
+          <article class="glass-card spotlight-card project-card reveal" data-category="creative">
+            <div class="project-card__preview project-preview--bmw">
+              <div class="preview-speed-lines">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="project-domain font-mono">bmwqwer.netlify.app</span>
+              <span class="project-year font-mono">LIVE</span>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-category font-mono">SHOWCASE // AUTOMOTIVE</span>
+              </div>
+              <h3 class="project-card__title">BMW Brand Experience</h3>
+              <p class="project-card__desc">Bold automotive brand website ("Everything changes. Values remain.") with dynamic hero imagery, model highlights, and premium dark/light contrast.</p>
+              <div class="project-tags">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+              </div>
+              <div class="project-card__actions">
+                <a href="https://bmwqwer.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-live">
+                  <span>Live Demo</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <button class="btn-link project-detail-btn" data-project="bmw">
+                  <span>Details</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8. BITE CITY -->
+          <article class="glass-card spotlight-card project-card reveal" data-category="ecommerce">
+            <div class="project-card__preview project-preview--bite">
+              <div class="preview-flame-orb"></div>
+              <span class="project-domain font-mono">theworldfastfoot.netlify.app</span>
+              <span class="project-year font-mono">LIVE</span>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-category font-mono">E-COMMERCE // FOOD &amp; MENU</span>
+              </div>
+              <h3 class="project-card__title">BITE CITY</h3>
+              <p class="project-card__desc">Vibrant fast-food restaurant &amp; menu website in Andijan showcasing burgers, shawarma, and pizza with appetizing visuals and quick ordering flow.</p>
+              <div class="project-tags">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+              </div>
+              <div class="project-card__actions">
+                <a href="https://theworldfastfoot.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-live">
+                  <span>Live Demo</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <button class="btn-link project-detail-btn" data-project="bitecity">
+                  <span>Details</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Journey / Timeline Section -->
+    <section class="section" id="journey">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow font-mono">04 // TIMELINE</span>
+          <h2 class="section-title">My path in <span class="gradient-text">technology.</span></h2>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item glass-card spotlight-card reveal">
+            <span class="timeline-year font-mono">2021</span>
+            <h3 class="timeline-title">First Spark in IT</h3>
+            <p class="timeline-desc">Wrote my first lines of HTML &amp; CSS, discovering how code turns blank screens into interactive pages.</p>
+          </div>
+          <div class="timeline-item glass-card spotlight-card reveal">
+            <span class="timeline-year font-mono">2022 – 2023</span>
+            <h3 class="timeline-title">JavaScript &amp; Dynamic UI</h3>
+            <p class="timeline-desc">Mastered responsive layouts, DOM manipulation, animations, and built my first multi-page websites.</p>
+          </div>
+          <div class="timeline-item glass-card spotlight-card reveal">
+            <span class="timeline-year font-mono">2024 – 2025</span>
+            <h3 class="timeline-title">Modern Frontend Craft</h3>
+            <p class="timeline-desc">Adopted component architectures, modern tooling, and refined my visual eye for dark-mode &amp; glassmorphism UI.</p>
+          </div>
+          <div class="timeline-item glass-card spotlight-card reveal">
+            <span class="timeline-year font-mono">2026 &amp; Beyond</span>
+            <h3 class="timeline-title">Future Software Engineer</h3>
+            <p class="timeline-desc">Building high-impact digital experiences at 15 while expanding into full-stack engineering and 3D web.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section--contact" id="contact">
+      <div class="container">
+        <div class="contact-wrapper glass-card spotlight-card reveal">
+          <div class="contact-info">
+            <span class="section-eyebrow font-mono">05 // CONTACT</span>
+            <h2 class="section-title">Let's build something <span class="gradient-text">extraordinary.</span></h2>
+            <p class="contact-desc">
+              Have a project in mind, a collaboration idea, or just want to connect with a fellow developer? I'm always open to exciting opportunities.
+            </p>
+
+            <div class="contact-quick">
+              <button class="copy-email-btn" id="copy-email-btn" data-email="hello@fazlulloh.dev">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span id="copy-email-label">hello@fazlulloh.dev</span>
+              </button>
+              <div class="social-links">
+                <a href="https://github.com" target="_blank" rel="noreferrer" class="social-pill" aria-label="GitHub">GitHub</a>
+                <a href="https://t.me" target="_blank" rel="noreferrer" class="social-pill" aria-label="Telegram">Telegram</a>
+                <a href="https://linkedin.com" target="_blank" rel="noreferrer" class="social-pill" aria-label="LinkedIn">LinkedIn</a>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="Alex Rivera" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="alex@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="message">Project or Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Tell me about your idea..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn--primary btn--full">
+              <span>Send Message</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+            <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__left">
+        <span class="brand__mark brand__mark--sm">FH</span>
+        <span>&copy; 2026 Fazlulloh Halilov. Built with precision.</span>
+      </div>
+      <a href="#hero" class="footer__top font-mono">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Project Case Study Modal -->
+  <div class="modal-backdrop" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card glass-card">
+      <button class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+      <span class="section-eyebrow font-mono" id="modal-category">PROJECT</span>
+      <h3 class="modal-title" id="modal-title">Project Title</h3>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-highlights" id="modal-highlights"></div>
+      <div class="project-tags" id="modal-tags"></div>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--primary" id="modal-live-link">
+        <span>Visit Live Site</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <script src="js/particles.js"></script>
+  <script src="js/sphere.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
